@@ -416,7 +416,6 @@ export const make = Effect.gen(function* () {
     kind: SourceControlProviderKind.make("github"),
     capabilities: CAPABILITIES,
     unavailableRequirement: UNAVAILABLE_REQUIREMENT,
-    readsPublicHostWithoutCheckout: true,
     batchesReads: true,
     mergeMessageRewrite: removeAgentCredits,
     getRoutingIdentity: (input) =>

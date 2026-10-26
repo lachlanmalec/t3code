@@ -566,9 +566,6 @@ function withRateLimitBackoff(
       : { unavailableRequirement: api.unavailableRequirement }),
     ...(api.repositoryKey === undefined ? {} : { repositoryKey: api.repositoryKey }),
     ...(api.servesHost === undefined ? {} : { servesHost: api.servesHost }),
-    ...(api.readsPublicHostWithoutCheckout === undefined
-      ? {}
-      : { readsPublicHostWithoutCheckout: api.readsPublicHostWithoutCheckout }),
     ...(api.batchesReads === undefined ? {} : { batchesReads: api.batchesReads }),
     getViewer:
       options?.viewerAllowsPause === true
@@ -1123,8 +1120,11 @@ export const make = Effect.gen(function* () {
             if (route === undefined) {
               return Effect.gen(function* () {
                 const publicHost = sourceControlDefinitions.findByPublicHost(host);
-                const api = publicHost === undefined ? null : registry.get(publicHost.kind);
-                if (publicHost !== undefined && api?.readsPublicHostWithoutCheckout) {
+                const api =
+                  publicHost?.readsPublicHostWithoutCheckout === true
+                    ? registry.get(publicHost.kind)
+                    : null;
+                if (publicHost !== undefined && api) {
                   const selected = yield* projects.getShell(ref.projectId).pipe(
                     Effect.mapError(
                       (cause) =>
@@ -1155,7 +1155,7 @@ export const make = Effect.gen(function* () {
                 const readable = owner === undefined ? null : registry.get(owner.kind);
                 if (
                   readable !== null &&
-                  !readable.readsPublicHostWithoutCheckout &&
+                  owner?.readsPublicHostWithoutCheckout !== true &&
                   readable.servesHost?.(host) !== false
                 ) {
                   // Without repository keys, any checkout on the host routes the read.

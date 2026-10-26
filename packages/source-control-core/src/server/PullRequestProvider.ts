@@ -387,11 +387,7 @@ export interface PullRequestProviderApi {
   /** Use matching checkout keys instead of `owner/name`. */
   readonly repositoryKey?: (input: { readonly canonicalKey: string }) => string;
   /**
-   * Names the repository in every request and authenticates by host, so a change request on the
-   * definition's `publicHost` can be read from a project with no checkout of its repository.
-   */
-  readonly readsPublicHostWithoutCheckout?: boolean;
-  /** Concurrent summary reads share requests, so callers may keep many in flight. */
+   * Concurrent summary reads share requests, so callers may keep many in flight. */
   readonly batchesReads?: boolean;
   /**
    * Absent means every host detected as this kind is read. A host it refuses is listed as one that
