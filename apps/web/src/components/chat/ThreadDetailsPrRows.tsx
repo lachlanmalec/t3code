@@ -61,6 +61,7 @@ function ThreadDetailsPrLinkRow({
       : (findProjectOnChangeRequestHost(
           projects.filter((candidate) => candidate.environmentId === environmentId),
           parsed,
+          projectId ?? undefined,
         ) ?? null);
   const linked = useLinkedPullRequestStatus(environmentId, projectId, link);
   const pr = linked?.pr ?? null;
